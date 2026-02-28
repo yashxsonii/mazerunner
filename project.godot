@@ -16,10 +16,6 @@ config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="uid://cij0ahetsagqg"
 run/icon="uid://cij0ahetsagqg"
 
-[dotnet]
-
-project/assembly_name="TEST2"
-
 [physics]
 
 3d/physics_engine="Jolt Physics"
