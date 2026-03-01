@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://cvtiaqd7m1pcy"]
 
 [ext_resource type="PackedScene" uid="uid://bepec5iikgrb5" path="res://Scenes/player.tscn" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://dpsl0gfqpbni7" path="res://Scripts/game_manager.gd" id="1_i6g32"]
 [ext_resource type="Texture2D" uid="uid://n3c4fl5fppwc" path="res://Assets/sprites/world_tileset.png" id="2_qxrlw"]
 [ext_resource type="PackedScene" uid="uid://bg40on2m73rra" path="res://Scenes/Platform2.tscn" id="3_wrm1d"]
 [ext_resource type="PackedScene" uid="uid://bj14s7x204wgg" path="res://Scenes/REDPLATFORM.tscn" id="4_wowpa"]
 [ext_resource type="PackedScene" uid="uid://cr2okupmi6kvj" path="res://Scenes/BLUE PLATFORM.tscn" id="5_i6g32"]
+[ext_resource type="PackedScene" uid="uid://cv4emt2dfimha" path="res://Scripts/coin.tscn" id="7_1l0tm"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wrm1d"]
 texture = ExtResource("2_qxrlw")
@@ -240,6 +242,10 @@ _data = {
 
 [node name="game2" type="Node2D" unique_id=523035514]
 
+[node name="Game Manager" type="Node" parent="." unique_id=1192557393]
+unique_name_in_owner = true
+script = ExtResource("1_i6g32")
+
 [node name="CharacterBody2D" parent="." unique_id=2001238954 instance=ExtResource("1_80nbo")]
 position = Vector2(-114, 3)
 
@@ -280,3 +286,14 @@ position = Vector2(1161, -187)
 
 [node name="AnimatableBody2D8" parent="." unique_id=1785174968 instance=ExtResource("5_i6g32")]
 position = Vector2(1223, -205)
+
+[node name="Coin" parent="." unique_id=1198224033 instance=ExtResource("7_1l0tm")]
+position = Vector2(48, -24)
+
+[node name="Coin2" parent="." unique_id=1762127199 instance=ExtResource("7_1l0tm")]
+position = Vector2(-113, -25)
+
+[node name="Coin3" parent="." unique_id=1030958225 instance=ExtResource("7_1l0tm")]
+position = Vector2(242, -41)
+
+[connection signal="body_entered" from="Coin" to="Game Manager" method="_on_coin_body_entered"]
